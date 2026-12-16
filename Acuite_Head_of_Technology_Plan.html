@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acuité Group — Head of Technology | 30-60-90 Day &amp; 18-Month Plan</title>
+<style>
+:root{
+  --navy:#0f2a4a; --navy2:#163a63; --ink:#1e293b; --muted:#5b6b7d; --faint:#8a97a8;
+  --bg:#f2f5f9; --card:#ffffff; --line:#dfe6ee;
+  --reg:#0e7490; --factory:#b45309; --esg:#15803d; --econ:#6d28d9;
+  --ok:#15803d; --warn:#b45309; --risk:#b91c1c; --prog:#1d4ed8;
+  --chipbg:#eef2f7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5rem;color:var(--navy)}
+p{margin:.4rem 0}
+a{color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(.7rem,2.5vw,1.6rem)}
+
+/* Header */
+header.site{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1d4e7c 100%);color:#fff;padding:1.1rem 0 .9rem;position:relative}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between}
+.brand small{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.68rem;color:#9fc0de;font-weight:600}
+.brand strong{font-size:clamp(1.05rem,2.6vw,1.45rem);font-weight:700;color:#fff}
+.hbar{flex:1 1 240px;min-width:220px}
+.hbar .lbl{display:flex;justify-content:space-between;font-size:.72rem;color:#c8d9ea;margin-bottom:.25rem}
+.hbar .track{height:9px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.hbar .fill{height:100%;width:0;background:linear-gradient(90deg,#34d399,#10b981);border-radius:99px;transition:width .4s}
+.hstats{display:flex;gap:1.1rem;font-size:.72rem;color:#c8d9ea;flex-wrap:wrap}
+.hstats b{color:#fff;font-size:.9rem}
+
+/* Nav */
+nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,42,74,.06)}
+nav.toc .wrap{display:flex;gap:.15rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.toc a{white-space:nowrap;padding:.68rem .8rem;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent}
+nav.toc a:hover{color:var(--navy);background:#f4f7fb}
+nav.toc a.active{color:var(--navy);border-bottom-color:var(--navy)}
+
+/* Sections */
+section{padding:clamp(1.4rem,3.5vw,2.6rem) 0}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:.8rem}
+.sechead .kicker{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.sechead h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0}
+.lead{max-width:72ch;color:var(--muted);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(.9rem,2.5vw,1.35rem);box-shadow:0 1px 3px rgba(15,42,74,.05)}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+
+/* Chips & badges */
+.chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:99px;letter-spacing:.02em}
+.chip.reg{background:#e0f2f7;color:var(--reg)} .chip.factory{background:#fdf0e0;color:var(--factory)}
+.chip.esg{background:#e2f4e8;color:var(--esg)} .chip.econ{background:#efe7fb;color:var(--econ)}
+.stat{font-size:.68rem;font-weight:700;padding:.18rem .5rem;border-radius:6px;background:var(--chipbg);color:var(--muted)}
+.pill-ok{background:#e2f4e8;color:var(--ok)} .pill-prog{background:#e5edfd;color:var(--prog)}
+.pill-warn{background:#fdf0e0;color:var(--warn)} .pill-risk{background:#fbe5e5;color:var(--risk)}
+
+/* Overview */
+.factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.7rem;margin-top:.8rem}
+.fact{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem}
+.fact b{display:block;font-size:1.05rem;color:var(--navy)}
+.fact span{font-size:.72rem;color:var(--muted)}
+.pillarcard{border-top:4px solid;padding-top:.8rem}
+.pillarcard.reg{border-color:var(--reg)} .pillarcard.factory{border-color:var(--factory)}
+.pillarcard.esg{border-color:var(--esg)} .pillarcard.econ{border-color:var(--econ)}
+.pillarcard h3{font-size:1rem}
+.pillarcard ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.82rem;color:var(--muted)}
+.pillarcard li{margin:.22rem 0}
+
+/* Windows (30-60-90) */
+.window{margin-bottom:1.4rem}
+.winhead{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;background:var(--navy);color:#fff;border-radius:12px 12px 0 0;padding:.85rem 1.2rem}
+.winhead .tag{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc0de;font-weight:700}
+.winhead h3{color:#fff;font-size:clamp(1rem,2.4vw,1.2rem);margin:0}
+.winhead .wprog{margin-left:auto;min-width:150px}
+.winhead .wprog .lbl{font-size:.68rem;color:#c8d9ea;display:flex;justify-content:space-between;gap:.6rem}
+.winhead .wprog .track{height:7px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:.2rem}
+.winhead .wprog .fill{height:100%;background:#34d399;border-radius:99px}
+.windeliver{background:#fffbea;border:1px dashed #d9b23c;border-left:5px solid #d9b23c;border-radius:8px;padding:.6rem .9rem;font-size:.85rem;margin-top:.7rem}
+.windeliver b{color:#8a6d1a}
+.tasks{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:.8rem}
+
+/* Task card */
+.task{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.45rem;border-left:5px solid var(--line)}
+.task[data-st="done"]{border-left-color:var(--ok)}
+.task[data-st="inprogress"]{border-left-color:var(--prog)}
+.task[data-st="blocked"]{border-left-color:var(--risk)}
+.task .trow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .55rem}
+.task .tno{font-size:.68rem;font-weight:800;color:var(--faint)}
+.task h4{font-size:.92rem;margin:0;flex:1 1 100%}
+.task ol{margin:.2rem 0 0;padding-left:1.15rem;font-size:.8rem;color:var(--ink)}
+.task ol li{margin:.18rem 0}
+.tmeta{font-size:.74rem;color:var(--muted)}
+.tmeta b{color:var(--ink)}
+.task .kv{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;font-size:.76rem}
+.task .kv .k{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;display:block;margin-bottom:.15rem}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:auto}
+select.status,input.owner,input.notes,textarea.notes{font:inherit;font-size:.78rem;border:1px solid var(--line);border-radius:7px;padding:.32rem .45rem;background:#fff;color:var(--ink)}
+select.status{font-weight:700;cursor:pointer}
+select.status.ns{color:var(--muted)} select.status.ip{color:var(--prog);background:#f0f5ff}
+select.status.bl{color:var(--risk);background:#fdf2f2} select.status.dn{color:var(--ok);background:#f0faf3}
+input.owner{width:150px} input.notes{width:100%}
+
+/* Quarter blocks */
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;padding:.8rem 1.1rem;border-radius:11px 11px 0 0;border:1px solid var(--line);border-bottom:none;background:#f7fafc}
+.qhead .qtag{background:var(--navy);color:#fff;font-weight:800;font-size:.75rem;border-radius:7px;padding:.28rem .6rem}
+.qhead h3{font-size:clamp(.98rem,2.3vw,1.15rem);margin:0}
+.qhead .qtheme{font-size:.78rem;color:var(--muted);flex:1 1 170px}
+.qbar{width:140px}
+.qbar .lbl{font-size:.66rem;color:var(--muted);display:flex;justify-content:space-between}
+.qbar .track{height:7px;background:#e6ecf3;border-radius:99px;overflow:hidden;margin-top:.15rem}
+.qbar .fill{height:100%;background:var(--navy);border-radius:99px}
+.qbody{border:1px solid var(--line);border-radius:0 0 11px 11px;padding:.9rem 1rem 1rem;background:#fff}
+.qdel{background:#f0f7f4;border:1px dashed #7cb694;border-left:5px solid #2f855a;border-radius:8px;padding:.55rem .85rem;font-size:.82rem;margin-bottom:.8rem}
+.qdel b{color:#276749}
+
+/* Dashboard */
+.dashbig{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:800;color:var(--navy)}
+.drow{margin:.55rem 0}
+.drow .dlbl{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:.2rem}
+.drow .dname{font-weight:700;color:var(--ink)} .drow .dval{color:var(--muted)}
+.drow .track{height:9px;background:#e6ecf3;border-radius:99px;overflow:hidden}
+.drow .fill{height:100%;border-radius:99px}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:.6rem;margin-top:.9rem}
+.countc{border-radius:10px;padding:.6rem .7rem;border:1px solid var(--line);background:#fff}
+.countc b{display:block;font-size:1.25rem}
+.countc span{font-size:.68rem;color:var(--muted)}
+
+/* Tables */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:560px}
+th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .7rem;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+td{padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f8fafc}
+td input.kpi-in{font:inherit;font-size:.8rem;width:100%;min-width:110px;border:1px solid var(--line);border-radius:6px;padding:.28rem .4rem}
+
+/* Comms & report tool */
+.tool{display:grid;gap:1rem;grid-template-columns:minmax(min(100%,280px),340px) 1fr}
+@media (max-width:760px){.tool{grid-template-columns:1fr}}
+.field{margin-bottom:.75rem}
+.field label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.field select,.field input,.field textarea{font:inherit;width:100%;font-size:.85rem;border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;background:#fff;color:var(--ink)}
+.field textarea{min-height:80px;resize:vertical}
+.btnrow{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.4rem}
+button.btn{font:inherit;font-size:.82rem;font-weight:700;padding:.55rem .95rem;border-radius:8px;border:1px solid var(--navy);cursor:pointer;transition:.15s}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy2)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:#eef3f9}
+.btn.warn{background:#fff;color:var(--risk);border-color:var(--risk)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.commout{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:.9rem;background:#fbfcfe;min-height:340px;white-space:pre-wrap}
+.hint{font-size:.72rem;color:var(--faint);margin-top:.35rem}
+
+/* Report output */
+#reportWrap{display:none;margin-top:1rem}
+#reportWrap .rhead{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+#reportOut{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(1rem,3vw,1.8rem)}
+#reportOut h1{font-size:1.35rem;color:var(--navy);margin:.2rem 0}
+#reportOut h2{font-size:1.05rem;border-bottom:2px solid var(--navy);padding-bottom:.2rem;margin:1.2rem 0 .5rem}
+#reportOut h3{font-size:.9rem;margin:.8rem 0 .3rem}
+#reportOut table{min-width:520px}
+#reportOut .rmeta{font-size:.78rem;color:var(--muted)}
+#reportOut .rsum{background:#f7fafc;border-left:5px solid var(--navy);border-radius:8px;padding:.7rem .9rem;font-size:.88rem}
+#reportOut ul{margin:.3rem 0;padding-left:1.2rem;font-size:.85rem}
+#reportOut .rfoot{margin-top:1.2rem;font-size:.75rem;color:var(--faint);border-top:1px solid var(--line);padding-top:.6rem}
+
+/* Footer */
+footer.site{background:var(--navy);color:#b9cde0;padding:1.3rem 0;font-size:.75rem;margin-top:2rem}
+footer.site a{color:#dbe8f4}
+
+/* Toast */
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:99px;font-size:.8rem;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+
+@media (max-width:640px){
+  .winhead{flex-direction:column;align-items:flex-start}
+  .winhead .wprog{width:100%;min-width:0}
+  .qhead{flex-direction:column;align-items:flex-start}
+  .qbar{width:100%}
+}
+
+/* Print */
+@media print{
+  body{background:#fff}
+  header.site,nav.toc,.noprint,#toast,section:not(#sec-report){display:none !important}
+  #reportWrap{display:block !important}
+  #reportOut{border:none;padding:0}
+  .tblwrap{overflow:visible}
+  table{min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <small>Acuité Group · Head of Technology</small>
+      <strong>Technology Leadership Plan &amp; Execution Cockpit</strong>
+    </div>
+    <div class="hbar">
+      <div class="lbl"><span>Overall plan progress</span><span id="hdrPct">0%</span></div>
+      <div class="track"><div class="fill" id="hdrFill"></div></div>
+    </div>
+    <div class="hstats">
+      <span><b id="hdrDone">0</b> done</span>
+      <span><b id="hdrIP">0</b> in&nbsp;progress</span>
+      <span><b id="hdrBlk">0</b> blocked</span>
+      <span><b id="hdrTot">0</b> workstreams</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" id="toc">
+  <div class="wrap">
+    <a href="#sec-overview">Overview</a>
+    <a href="#sec-306090">30-60-90 Plan</a>
+    <a href="#sec-quarterly">18-Month Roadmap</a>
+    <a href="#sec-scorecard">KPI Scorecard</a>
+    <a href="#sec-comms">CEO / Board Comms</a>
+    <a href="#sec-report">Report Generator</a>
+    <a href="#sec-data">Data &amp; Reset</a>
+  </div>
+</nav>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="sec-overview">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Context &amp; Mandate</span></div>
+    <h2>The Role, In One Page</h2>
+    <p class="lead">Acuité Group — spanning <b>Acuité Ratings &amp; Research</b>, <b>SMERA Ratings</b> and <b>ESGRisk.ai</b> — is a SEBI-registered, RBI-accredited credit rating and financial research group (~160 staff, ₹50–75 Cr revenue bracket, 10,000+ rated entities, ₹19 trillion rated debt). With new MD &amp; CEO <b>Pankaj Bansal</b> (ex-BankBazaar, Mastercard, CRISIL) driving tech-led growth since July 2026, the Head of Technology must convert a back-office, compliance-support IT function into a <b>margin expander, turnaround-time weapon and data-monetization engine</b> — while keeping the group audit-ready under SEBI CSCRF, RBI and CERT-In rules.</p>
+    <div class="factgrid">
+      <div class="fact"><b>₹50–75 Cr</b><span>annual operating revenue (FY25 bracket)</span></div>
+      <div class="fact"><b>~160</b><span>staff across three group entities</span></div>
+      <div class="fact"><b>10,000+</b><span>rated entities under surveillance</span></div>
+      <div class="fact"><b>4–6 wks</b><span>turnaround vs 6–8 at larger CRAs</span></div>
+      <div class="fact"><b>3</b><span>entities: Acuité, SMERA, ESGRisk.ai</span></div>
+      <div class="fact"><b>Subscriber-pays</b><span>SEBI Category-I ERP model for ESGRisk.ai</span></div>
+    </div>
+
+    <div class="grid g4" style="margin-top:1.1rem">
+      <div class="card pillarcard reg">
+        <span class="chip reg">Pillar 1 · Regulatory &amp; Cyber</span>
+        <h3>Zero-Observation Regulatory Resilience</h3>
+        <ul>
+          <li>SEBI CSCRF compliance &amp; Market SOC onboarding</li>
+          <li>CERT-In VAPT closures, DR testing, audit-ready logging</li>
+          <li>Technical Chinese walls (RBAC/ABAC): BD↔Analysts; Acuité↔ESGRisk.ai</li>
+          <li>Automated statutory filing pipelines (2-working-day SLAs)</li>
+        </ul>
+      </div>
+      <div class="card pillarcard factory">
+        <span class="chip factory">Pillar 2 · Rating Factory</span>
+        <h3>AI-Assisted Rating Factory</h3>
+        <ul>
+          <li>Automated financial spreading: OCR/Document AI + MCA/GST/AA feeds</li>
+          <li>Private, data-isolated GenAI copilot (UPSI-safe, human-in-the-loop)</li>
+          <li>Continuous Early Warning Signals across 10,000+ entities</li>
+          <li>Protect the 4–6 week turnaround edge; raise ratings per analyst</li>
+        </ul>
+      </div>
+      <div class="card pillarcard esg">
+        <span class="chip esg">Pillar 3 · ESG &amp; Monetization</span>
+        <h3>Productizing ESGRisk.ai &amp; Digital Revenue</h3>
+        <ul>
+          <li>Automated BRSR / BRSR Core ingestion &amp; controversy feeds</li>
+          <li>ESG India 360° from PDF portal to SaaS + subscriber APIs</li>
+          <li>API feeds into AMC / bank / NBFC risk systems</li>
+          <li>Fintech-grade SME onboarding &amp; real-time mandate tracking</li>
+        </ul>
+      </div>
+      <div class="card pillarcard econ">
+        <span class="chip econ">Pillar 4 · Economics &amp; Talent</span>
+        <h3>Platform, Economics &amp; Talent</h3>
+        <ul>
+          <li>Run-vs-Change budget discipline; 15–20% reallocation target</li>
+          <li>Build-vs-buy: in-house only for proprietary IP (scoring, pipelines)</li>
+          <li>High-leverage product/data team; outcome-based vendor SLAs</li>
+          <li>Monthly CEO review + quarterly Board cyber/digital briefing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.1rem">
+      <div class="sechead"><span class="kicker">Operating Philosophy</span></div>
+      <p style="font-size:.9rem;color:var(--muted);max-width:80ch">At Acuité's scale, over-engineering custom software is a trap. Every technology rupee is tied to one of three outcomes — <b>zero regulatory friction</b>, <b>faster analyst turnaround</b>, or <b>recurring data revenue</b>. Commodity workflows run on cloud-native SaaS; lean engineering capacity focuses exclusively on proprietary IP (scoring engines, data pipelines, ESGRisk.ai analytics). AI assists, never replaces, credit judgment — every copilot draft is citation-locked and signed off by a human analyst.</p>
+    </div>
+  </div>
+</section>
+<!-- ============ 30-60-90 ============ -->
+<section id="sec-306090" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Entry Plan</span></div>
+    <h2>The 30-60-90 Day Plan</h2>
+    <p class="lead">Two mandates run simultaneously from day one: safeguard SEBI/RBI regulatory resilience, and reposition technology from back-office support into a commercial multiplier. Each window below carries detailed steps, per-workstream tracking (status, owner, notes), and a hard executive deliverable.</p>
+    <div id="winRoot"></div>
+  </div>
+</section>
+
+<!-- ============ QUARTERLY ROADMAP ============ -->
+<section id="sec-quarterly">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">18–24 Month Horizon</span></div>
+    <h2>Quarterly Roadmap &amp; Deliverables (Q1–Q8)</h2>
+    <p class="lead">Q1 operationalizes the 90-day entry plan. Q2–Q4 deliver Phase 1 (regulatory resilience) and Phase 2 (the AI-assisted Rating Factory). Q5–Q8 scale Phase 3: productizing ESGRisk.ai and digital monetization. Progress rolls up automatically from workstream statuses below.</p>
+
+    <div class="grid g2" style="margin-top:1rem">
+      <div class="card">
+        <div class="sechead"><span class="kicker">Progress Dashboard</span></div>
+        <div style="display:flex;align-items:baseline;gap:.8rem">
+          <span class="dashbig" id="dashPct">0%</span>
+          <span style="color:var(--muted);font-size:.8rem">of 44 workstreams complete (in-progress counts ½)</span>
+        </div>
+        <div id="dashPillars"></div>
+      </div>
+      <div class="card">
+        <div class="sechead"><span class="kicker">Status Mix</span></div>
+        <div class="counts" id="dashCounts"></div>
+        <p class="hint">Statuses: Not Started · In Progress · Blocked (surfaces in CEO comms &amp; reports as the risk register) · Done. Everything auto-saves in this browser (localStorage) and can be exported as JSON.</p>
+      </div>
+    </div>
+    <div id="qRoot" style="margin-top:1.4rem"></div>
+  </div>
+</section>
+
+<!-- ============ SCORECARD ============ -->
+<section id="sec-scorecard" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Executive Scorecard</span></div>
+    <h2>90-Day vs 12-Month Targets</h2>
+    <p class="lead">The Board's definition of success. Enter the current value for each KPI — it feeds the report generator and Board briefing automatically.</p>
+    <div class="tblwrap" style="margin-top:.9rem">
+      <table>
+        <thead><tr><th>Pillar</th><th>90-Day Milestone</th><th>12-Month Target</th><th style="min-width:130px">Current Value</th></tr></thead>
+        <tbody id="kpiBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">18-month ambitions: automated statutory reporting at 100% on-time; 20–30% manual prep-time reduction sustained; ESGRisk.ai API/SaaS tier live with growing subscriber ARR; 15–20% of Run spend reallocated to product initiatives; 99.9%+ portal uptime.</p>
+  </div>
+</section>
+
+<!-- ============ COMMS ============ -->
+<section id="sec-comms">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Stakeholder Communications</span></div>
+    <h2>Communications to CEO / Board</h2>
+    <p class="lead">Generate a ready-to-send draft — monthly CEO update, quarterly Board briefing, 90-day outcomes memo, risk escalation, or investment ask. The draft auto-fills live progress numbers, completed workstreams, and the risk register from the tracker. Edit freely, then copy, download, or print.</p>
+    <div class="tool card" style="margin-top:1rem">
+      <div>
+        <div class="field">
+          <label for="commType">Communication type</label>
+          <select id="commType">
+            <option value="ceo">Monthly CEO Update — Pankaj Bansal</option>
+            <option value="board">Quarterly Board Briefing — Cyber Risk &amp; Digital Progress</option>
+            <option value="d90">90-Day Outcomes Report — CEO &amp; Board</option>
+            <option value="risk">Risk Escalation Memo — CEO (decision needed)</option>
+            <option value="budget">Investment / Budget Ask — CEO &amp; Board</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="commPeriod">Progress window to include</label>
+          <select id="commPeriod"></select>
+        </div>
+        <div class="field">
+          <label for="commFrom">From (your name)</label>
+          <input id="commFrom" type="text" placeholder="Head of Technology" value="Head of Technology">
+        </div>
+        <div class="field">
+          <label for="commFocus">Decisions / focus for next period (optional)</label>
+          <textarea id="commFocus" placeholder="e.g. Approve copilot vendor selection; confirm Year-2 budget envelope"></textarea>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="btnGenComm">Generate Draft</button>
+        </div>
+        <p class="hint">Drafts include placeholders in [square brackets] only for facts you must supply (e.g. specific rupee figures) — never for tracked progress, which is filled automatically.</p>
+      </div>
+      <div>
+        <textarea class="commout" id="commOut" spellcheck="false" placeholder="Your generated draft appears here…"></textarea>
+        <div class="btnrow">
+          <button class="btn ghost" id="btnCopyComm">Copy to clipboard</button>
+          <button class="btn ghost" id="btnDlCommMd">Download .md</button>
+          <button class="btn ghost" id="btnDlCommHtml">Download .html</button>
+          <button class="btn ghost" id="btnPrintComm">Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="sec-report" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Report Generation</span></div>
+    <h2>Technology Progress Report</h2>
+    <p class="lead">One click compiles a full status report: executive summary with live numbers, pillar and quarter progress, the complete workstream register with statuses and owners, KPI scorecard with current values, and the risk register. Print to PDF or download.</p>
+    <div class="btnrow noprint" style="margin-top:.9rem">
+      <button class="btn primary" id="btnGenReport">Generate Report</button>
+      <button class="btn ghost" id="btnPrintReport" disabled>Print / Save as PDF</button>
+      <button class="btn ghost" id="btnDlReportHtml" disabled>Download .html</button>
+      <button class="btn ghost" id="btnDlReportMd" disabled>Download .md</button>
+    </div>
+    <div id="reportWrap">
+      <div class="rhead noprint">
+        <span style="font-size:.8rem;color:var(--muted)">Report generated from live tracker state — regenerate to refresh numbers.</span>
+      </div>
+      <div id="reportOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="sec-data">
+  <div class="wrap">
+    <div class="sechead"><span class="kicker">Data &amp; Reset</span></div>
+    <h2>Tracker Data</h2>
+    <div class="card" style="margin-top:.6rem">
+      <p style="font-size:.86rem;color:var(--muted)">All progress (statuses, owners, notes, KPI current values) is stored locally in this browser via localStorage. Export a JSON snapshot to move your tracker between machines or attach it to a review; import restores a snapshot; reset clears everything back to the baseline plan.</p>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnExport">Export JSON snapshot</button>
+        <button class="btn ghost" id="btnImport">Import JSON snapshot</button>
+        <button class="btn warn" id="btnReset">Reset all progress</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+      </div>
+      <p class="hint">Last change in this browser: <span id="lastMod">—</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b>Acuité Group — Head of Technology | Plan &amp; Execution Cockpit.</b> Sources: Acuité Group business proposal (AcuiteProposal.pdf) — group profile, competitive landscape, SEBI CSCRF / subscriber-pays regulatory context, phased technology roadmap, executive scorecard. This is a self-contained static page: no server, no external dependencies; tracker data lives in your browser only.</p>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<style>
+/* print refinements */
+@media print{
+  footer.site,#toast{display:none!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea,#reportWrap{display:none!important}
+  body.print-report #reportWrap{display:block!important}
+  body.print-comm #printArea{display:block!important;white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif;font-size:11pt;line-height:1.55;padding:1.5rem}
+}
+#printArea{display:none}
+</style>
+<div id="printArea"></div>
+<script>
+"use strict";
+/* ================= DATA ================= */
+const PILLARS={
+  reg:{name:"Regulatory & Cyber Resilience",cls:"reg"},
+  factory:{name:"AI-Assisted Rating Factory",cls:"factory"},
+  esg:{name:"ESGRisk.ai & Digital Monetization",cls:"esg"},
+  econ:{name:"Platform, Economics & Talent",cls:"econ"}
+};
+const ST={ns:"Not Started",ip:"In Progress",bl:"Blocked",dn:"Done"};
+const WINDOWS=[
+ {id:"d30",tag:"Days 1–30",title:"Listen, Audit & Stabilize",theme:"Establish an unvarnished baseline; close immediate regulatory/security exposure; no premature architectural overhauls.",
+  deliver:"Day-30 Deliverable → State of Technology & Cyber Risk Diagnostic to CEO & Compliance — risks categorized into immediate remediation (0–30 days), structural debt (3–9 months), and strategic opportunities."},
+ {id:"d60",tag:"Days 31–60",title:"Align, Architect & Win Trust",theme:"Shift from diagnosis to architectural clarity; ship visible, low-risk improvements that earn trust from senior analysts and the Board.",
+  deliver:"Day-60 Deliverable → Board-ready 18-Month Digital Strategy, Target Operating Model & ROI Business Case (EBITDA trade-offs modeled), plus two scoped automation pilots launched."},
+ {id:"d90",tag:"Days 61–90",title:"Execute, Scale & Institutionalize",theme:"Transition into repeatable execution; prove value through measurable pilots; formalize executive governance.",
+  deliver:"Day-90 Deliverables → 90-Day Pilot Outcomes Report, finalized Year-1 technology budget, and a live Technology & Cyber Risk Scorecard."}
+];
+const QUARTERS=[
+ {id:"Q1",tag:"Q1 · M1–3",title:"Foundation & Credibility",theme:"The 30-60-90 entry plan executed in full: diagnostic → strategy → first pilots.",deliv:"Diagnostic memo · Board-approved strategy & ROI case · 2 live pilots · scorecard & governance cadence"},
+ {id:"Q2",tag:"Q2 · M4–6",title:"Regulatory Resilience & Governance (Phase 1)",theme:"Zero-observation posture: CSCRF closure, technical firewalls, statutory filing automation; pilot hardening.",deliv:"CSCRF closure report · firewall attestation · statutory filing automation v1 · pilot metrics report"},
+ {id:"Q3",tag:"Q3 · M7–9",title:"The AI-Assisted Rating Factory (Phase 2)",theme:"Spreading automation and GenAI copilot to production with governance; EWS v1 live.",deliv:"Spreading production runbook · copilot GA with governance pack · EWS v1 live"},
+ {id:"Q4",tag:"Q4 · M10–12",title:"Year-1 Consolidation & ESG Foundations",theme:"Prove Year-1 metrics; start ESG data pipeline; Year-2 planning.",deliv:"Year-1 Board review · ESG pipeline architecture & early builds · Year-2 budget & roadmap"},
+ {id:"Q5",tag:"Q5 · M13–15",title:"Scaling ESGRisk.ai Productization (Phase 3)",theme:"ESG India 360° to SaaS; subscriber API beta for AMCs; coverage expansion without linear hiring.",deliv:"ESG India 360° v2 launch · subscriber API beta · coverage expansion report"},
+ {id:"Q6",tag:"Q6 · M16–18",title:"Digital Monetization & Fintech-Grade Experience",theme:"APIs GA; fintech-grade onboarding; 18-month ROI review.",deliv:"Public API/feeds GA · SME self-service onboarding portal · 18-month ROI realization report to Board"},
+ {id:"Q7",tag:"Q7 · M19–21",title:"Scale & Deepen",theme:"Extend proven engines: sector scoring models, copilot v2, data product P&L discipline.",deliv:"Sector scoring model suite · copilot v2 · data product P&L review"},
+ {id:"Q8",tag:"Q8 · M22–24",title:"Institutionalize & Next Horizon",theme:"Center-of-excellence maturity; adjacent data products; 24-month strategic review.",deliv:"24-month strategic review & next-horizon roadmap · CoE playbook library"}
+];
+const TASKS=[
+/* ---- Days 1-30 ---- */
+{id:"d30-1",win:"d30",q:"Q1",pillar:"reg",title:"SEBI CSCRF & cyber posture audit",
+ steps:["Review Market SOC / managed SOC integration coverage and alerting SLAs","Inventory open CERT-In VAPT observations and closure status by severity","Test backup / DR failover readiness and restoration times","Assess perimeter security of public rating-publication infrastructure (website carrying rating actions)","Map data classification (Public / Internal / Confidential / Restricted) against CSCRF expectations"],
+ deliv:"CSCRF gap register with severity ratings and closure owners",kpi:"100% visibility on CSCRF gaps",own:"HoT + CISO/vendor"},
+{id:"d30-2",win:"d30",q:"Q1",pillar:"reg",title:"Regulatory firewall (Chinese wall) verification",
+ steps:["Verify BD↔Analyst separation is technically enforced via RBAC/ABAC and audit logs, not policy alone","Verify Acuité Ratings ↔ ESGRisk.ai data separation (private issuer data vs public-data-only subscriber-pays environment)","Sample-test access scenarios across roles and entities to find policy-only controls","Document exceptions and define technical remediation list"],
+ deliv:"Firewall attestation memo with exception register",kpi:"Zero manual-policy-only controls on critical boundaries",own:"HoT + Compliance"},
+{id:"d30-3",win:"d30",q:"Q1",pillar:"factory",title:"Executive & analytical listening tour + lifecycle shadowing",
+ steps:["Structured 1:1s: MD & CEO, Rating Committee chairs, Compliance/Risk, Finance, business heads across Acuité, SMERA, ESGRisk.ai","Shadow analysts across a full rating lifecycle: mandate intake, financial spreading, committee note prep, surveillance","Time-and-motion baseline of the 4–6 week SME/mid-market turnaround cycle","Pinpoint where manual effort slows the cycle; map chronic friction points"],
+ deliv:"Friction map + baseline hours-per-mandate",kpi:"Baseline turnaround & manual-effort metrics agreed",own:"HoT"},
+{id:"d30-4",win:"d30",q:"Q1",pillar:"econ",title:"Tech stack, vendor & budget inventory",
+ steps:["Map every application: RatingsBuzz, Live Ratings portal, Banker Knowledge Centre, ESG India 360°, internal workflow/CRM","Separate Run spend (licensing, hosting, compliance) from Change spend; flag single points of failure","Review third-party vendor contracts and code ownership","Identify consolidation candidates and quick renegotiation opportunities"],
+ deliv:"Application & vendor register with Run-vs-Change split",kpi:"Run/Change baselined; SPOFs flagged",own:"HoT + Finance"},
+{id:"d30-5",win:"d30",q:"Q1",pillar:"esg",title:"ESGRisk.ai platform & data maturity review",
+ steps:["Assess how much BRSR data extraction is automated vs manual spreadsheets/PDFs today","Review ESG India 360° platform architecture and scalability limits","Interview AMFI-empanelled AMC subscribers on unmet needs (feeds, benchmarks, API access)","Draft subscriber-pays compliance constraints for the product roadmap"],
+ deliv:"Productization readiness assessment",kpi:"Automation baseline for ESG data capture established",own:"HoT + ESGRisk.ai head"},
+/* ---- Days 31-60 ---- */
+{id:"d60-1",win:"d60",q:"Q1",pillar:"econ",title:"18-month roadmap & build-vs-buy framework (co-authored with CEO)",
+ steps:["Anchor roadmap on three pillars: zero-observation compliance, ratings-per-analyst growth, ESG SaaS/API revenue","Define build-vs-buy rules: in-house only for proprietary IP (scoring engines, data pipelines, analytics); commodity on cloud SaaS","Model short-term EBITDA trade-offs against turnaround-time and subscription-revenue gains","Sequence quarters with dependencies, owners and budget envelopes"],
+ deliv:"Board-ready Digital Strategy, Target Operating Model & ROI Business Case",kpi:"Board approval of strategy & ROI case",own:"HoT + CEO"},
+{id:"d60-2",win:"d60",q:"Q1",pillar:"reg",title:"Enterprise AI & UPSI governance policy",
+ steps:["Mandate strict data isolation: private VPC/enterprise endpoints, zero model training on client data","Define DPDP-compliant PII masking before any inference (PAN, Aadhaar, promoter contacts)","Require human-in-the-loop attestation for any AI-assisted analytical output","Provision a compliance kill-switch for all AI tooling before first deployment"],
+ deliv:"AI & UPSI governance policy approved by Compliance",kpi:"Policy in force before any AI tooling goes live",own:"HoT + Compliance"},
+{id:"d60-3",win:"d60",q:"Q1",pillar:"factory",title:"Ship 2–3 high-visibility quick wins",
+ steps:["Automate recurring SEBI/RBI statutory filing data extracts","Fix high-friction UX bottlenecks in Banker Knowledge Centre and RatingsBuzz","Introduce standardized digital document checklists for SME borrower onboarding","Publish adoption metrics to analysts and business heads"],
+ deliv:"Quick-wins release notes + adoption metrics",kpi:"2–3 low-capex wins visibly live",own:"Product lead"},
+{id:"d60-4",win:"d60",q:"Q1",pillar:"econ",title:"Team & vendor realignment",
+ steps:["Define ownership across infrastructure/cybersecurity, data engineering, product delivery","Consolidate overlapping vendor contracts","Introduce outcome-based SLAs for outsourced development","Approve the small, high-leverage hiring plan for product/data engineering"],
+ deliv:"Target operating model & vendor SLA schedule",kpi:"Clear single-owner accountability per domain",own:"HoT + HR/Finance"},
+{id:"d60-5",win:"d60",q:"Q1",pillar:"esg",title:"ESG product strategy & API roadmap validation",
+ steps:["Confirm subscriber-pays compliance design for all planned access tiers","Validate API feed and portfolio-comparison scope with AMFI-empanelled AMCs","Prioritize coverage expansion targets vs engineering effort","Lock Phase-2 API roadmap into the quarterly plan"],
+ deliv:"Validated ESG API/SaaS roadmap",kpi:"AMC-validated roadmap with named early adopters",own:"HoT + ESGRisk.ai head"},
+/* ---- Days 61-90 ---- */
+{id:"d90-1",win:"d90",q:"Q1",pillar:"factory",title:"Rating Factory pilot launch",
+ steps:["Deploy automated financial-spreading pipeline (OCR/Document AI + MCA/GST feeds) or private GenAI copilot in parallel testing","Recruit a volunteer cohort of senior analysts; measure hours saved per mandate","Keep human analysts firmly accountable for credit judgment (HITL sign-off on every draft)","Report accuracy, adoption and hours-saved metrics weekly"],
+ deliv:"Pilot metrics report (hours saved, accuracy, adoption)",kpi:"Live pilot with measurable hours-saved per mandate",own:"Data eng lead"},
+{id:"d90-2",win:"d90",q:"Q1",pillar:"esg",title:"ESGRisk.ai data productization kickoff",
+ steps:["Start engineering on automated public-data ingestion: scrape, normalize and score BRSR/BRSR Core filings","Wire live controversy feeds into the pipeline design","Scope Phase-2 API feeds and portfolio-comparison features for AMC subscribers","Design coverage expansion without linear analyst hiring"],
+ deliv:"Pipeline architecture + sprint plan underway",kpi:"BRSR ingestion pipeline in build",own:"Data eng lead"},
+{id:"d90-3",win:"d90",q:"Q1",pillar:"reg",title:"Automated Early Warning Signals (EWS) design",
+ steps:["Finalize architecture and data-vendor selection for continuous monitoring of 10,000+ rated entities","Cover NCLT/court filings, GST defaults, stock-exchange disclosures, adverse news sentiment","Define alert thresholds, analyst triage workflow and false-positive targets","Estimate build vs buy split for each signal source"],
+ deliv:"EWS architecture & vendor decision",kpi:"EWS design locked with vendors selected",own:"HoT + data eng"},
+{id:"d90-4",win:"d90",q:"Q1",pillar:"econ",title:"KPI & governance cadence institutionalized",
+ steps:["Launch recurring monthly Technology & Delivery Review with the CEO","Stand up quarterly Cyber Risk & Digital Progress briefing for the Board","Finalize Year-1 technology budget with Run/Change split","Publish the live Technology & Cyber Risk Scorecard"],
+ deliv:"Scorecard live; Year-1 budget finalized",kpi:"Governance rhythm operating on calendar",own:"HoT"},
+/* ---- Q2 ---- */
+{id:"q2-1",q:"Q2",pillar:"reg",title:"Close critical VAPT findings & complete Market SOC onboarding",
+ steps:["Remediate all critical/high CERT-In VAPT observations with verified retests","Complete Market SOC/managed SOC integration and alert triage runbooks","Execute full DR failover test with documented RTO/RPO results","Prepare evidence pack for SEBI CSCRF self-certification (RE tier)"],
+ deliv:"CSCRF closure report + zero critical open findings",kpi:"Zero critical VAPT observations open",own:"CISO/vendor"},
+{id:"q2-2",q:"Q2",pillar:"reg",title:"Implement technical firewalls (RBAC → ABAC)",
+ steps:["Tag every user and document with entity (Acuité/SMERA/ESGRisk.ai), role, mandate-ID and classification metadata","Enforce retrieval-side security filters automatically appended from user tokens","Stream all access events to SIEM/Market SOC as immutable audit trails","Run cross-entity penetration tests of the firewalls"],
+ deliv:"Firewall attestation with automated audit trails",kpi:"100% critical boundaries technically enforced",own:"Infra lead"},
+{id:"q2-3",q:"Q2",pillar:"reg",title:"Statutory filing automation v1",
+ steps:["Automate data extraction for monthly, half-yearly and event-driven SEBI disclosures","Build a review-and-approve queue with the 2-working-day SLA tracked per filing","Add pre-submission validation and exception alerts","Retire the manual spreadsheet trackers"],
+ deliv:"Statutory filing automation v1 in production",kpi:"100% on-time statutory filings",own:"Data eng lead"},
+{id:"q2-4",q:"Q2",pillar:"factory",title:"Spreading engine v2 with Ind AS validation",
+ steps:["Add deterministic validation rules for Indian accounting formats (Ind AS / Schedule III)","Stand up dual storage: structured financials in PostgreSQL, unstructured text in tenant-isolated vector store","Expand pilot cohort and benchmark accuracy against manual spreads","Prepare production rollout plan for SMERA/SME mandates"],
+ deliv:"Spreading v2 with validation rulebook",kpi:"Pilot accuracy at or above agreed threshold",own:"Data eng lead"},
+{id:"q2-5",q:"Q2",pillar:"econ",title:"Run→Change reallocation phase 1",
+ steps:["Renegotiate top vendor contracts against outcome-based SLAs","Retire or consolidate redundant applications from the register","Reallocate freed Run spend into Change/product initiatives (target 15–20%)","Report reallocation progress in monthly CEO review"],
+ deliv:"Reallocation tracker with savings routed to product backlog",kpi:"≥7–10% of Run spend reallocated by quarter-end",own:"HoT + Finance"},
+{id:"q2-6",q:"Q2",pillar:"esg",title:"ESG data engineering capability set up",
+ steps:["Hire/contract the data engineering pod for ESG pipelines","Select boutique implementation partner where build capacity is thin","Set coding, review and data-quality standards for public-data ingestion","Stand up staging environment for BRSR parsing tests"],
+ deliv:"ESG data pod onboarded with engineering standards",kpi:"Team capacity in place for Q3–Q4 pipeline builds",own:"HoT"},
+/* ---- Q3 ---- */
+{id:"q3-1",q:"Q3",pillar:"factory",title:"Automated spreading in production",
+ steps:["Roll out OCR/Document AI ingestion + MCA/GST (and Account Aggregator where consented) feeds to live mandates","Route every output through deterministic ratio computation — never raw LLM arithmetic","Track ratings-per-analyst and prep-time metrics monthly","Keep analyst review mandatory on every spread before committee use"],
+ deliv:"Spreading production runbook + adoption dashboard",kpi:"20–30% manual prep-time reduction on track",own:"Data eng lead"},
+{id:"q3-2",q:"Q3",pillar:"factory",title:"GenAI copilot GA with full governance",
+ steps:["Deploy RAG in Indian cloud regions over PrivateLink with zero-data-retention endpoints","Enforce citation-locked synthesis: every draft paragraph links to source page/table; 'insufficient data' instead of extrapolation","Digitally recorded analyst attestation before any draft enters committee workflow","Immutable WORM audit trail (prompts, chunks, model versions, edits); SIEM integration; compliance kill switch"],
+ deliv:"Copilot GA release + AI governance pack",kpi:"Majority of new mandates using copilot drafts",own:"Data eng + Compliance"},
+{id:"q3-3",q:"Q3",pillar:"reg",title:"Early Warning Signals v1 live",
+ steps:["Go live with continuous monitoring across 10,000+ rated entities","Cover NCLT/court filings, GST defaults, stock-exchange disclosures, adverse news sentiment","Triage alerts into surveillance workflow with SLA-based analyst queues","Tune false-positive rate with monthly feedback loop"],
+ deliv:"EWS v1 in production with alert SLAs",kpi:"Alert coverage live; false positives within target",own:"Data eng lead"},
+{id:"q3-4",q:"Q3",pillar:"factory",title:"Analyst enablement & change management",
+ steps:["Run structured training and prompt/verification playbooks by analyst tier","Hold rating committee buy-in sessions; publish hours-saved evidence","Appoint analyst champions per team","Track adoption and sentiment; address resistance fast"],
+ deliv:"Enablement program with adoption metrics",kpi:"Analyst adoption ≥ agreed threshold",own:"Product lead"},
+{id:"q3-5",q:"Q3",pillar:"econ",title:"Platform reliability program",
+ steps:["Define SLOs and error budgets for RatingsBuzz, Live Ratings, Banker Knowledge Centre","Add monitoring, alerting and status page","Eliminate single points of failure from the Day-30 register","Report uptime monthly"],
+ deliv:"SLO dashboard + remediated SPOF list",kpi:"99.9%+ portal uptime sustained",own:"Infra lead"},
+/* ---- Q4 ---- */
+{id:"q4-1",q:"Q4",pillar:"esg",title:"BRSR ingestion pipeline build",
+ steps:["Build automated scrape→normalize→score pipeline for BRSR/BRSR Core filings","Integrate live controversy feeds with entity resolution","Validate scores against analyst-reviewed samples before subscriber exposure","Scale coverage in batches with data-quality gates"],
+ deliv:"ESG ingestion pipeline with validated scoring",kpi:"Coverage expansion without linear analyst hiring",own:"ESG data pod"},
+{id:"q4-2",q:"Q4",pillar:"econ",title:"Banker Knowledge Centre SaaS v1",
+ steps:["Ship custom portfolio building and surveillance/rating-action alerts","Expose initial API access for pilot banking clients","Instrument engagement analytics for product decisions","Close the loop with banker feedback sessions"],
+ deliv:"BKC SaaS v1 with pilot API access",kpi:"Pilot client engagement metrics",own:"Product lead"},
+{id:"q4-3",q:"Q4",pillar:"reg",title:"Year-1 compliance closure & audit support",
+ steps:["Support SEBI/RBI audit cycle with the evidence packs built through the year","Close residual VAPT and CSCRF observations","Run internal AI-governance audit of copilot usage","Rehearse DR and incident-response (6-hour CERT-In reporting drill)"],
+ deliv:"Zero-adverse-observation audit outcome",kpi:"Zero adverse IT audit observations",own:"CISO + Compliance"},
+{id:"q4-4",q:"Q4",pillar:"factory",title:"Ratings-per-analyst measurement & tuning",
+ steps:["Measure ratings per analyst and turnaround time vs Day-30 baseline","Attribute gains to spreading, copilot and EWS automation","Tune bottlenecks surfaced by the metrics","Set Year-2 productivity targets with rating committee input"],
+ deliv:"Year-1 productivity report",kpi:"20–30% prep-time reduction achieved",own:"HoT + Analytics"},
+{id:"q4-5",q:"Q4",pillar:"econ",title:"Year-1 Board review & Year-2 plan",
+ steps:["Compile Year-1 scorecard against 12-month targets","Present ROI realized vs the Day-60 business case","Lock Year-2 budget with Run/Change split and product roadmap","Refresh the 18-month roadmap into the 24-month horizon"],
+ deliv:"Year-1 Technology Review to Board + Year-2 plan",kpi:"Board sign-off on Year-2 plan",own:"HoT"},
+/* ---- Q5 ---- */
+{id:"q5-1",q:"Q5",pillar:"esg",title:"ESG India 360° v2 (interactive SaaS)",
+ steps:["Rebuild subscriber experience: interactive dashboards, peer benchmarks, controversy monitoring","Migrate from static document portal to product-led onboarding","Instrument subscriber engagement and churn signals","Phase feature releases with AMC feedback loops"],
+ deliv:"ESG India 360° v2 launch",kpi:"Subscriber engagement uplift",own:"ESG product pod"},
+{id:"q5-2",q:"Q5",pillar:"esg",title:"Subscriber API beta for AMCs",
+ steps:["Ship API beta to named AMFI-empanelled mutual fund subscribers","Enforce subscriber-pays access controls: rationales shared with paying subscribers and the rated company only","Provide portfolio-comparison endpoints and bulk score feeds","Harden rate limits, auth and audit logging for production"],
+ deliv:"API beta live with named AMC subscribers",kpi:"Early adopters integrated in staging→prod",own:"ESG data pod"},
+{id:"q5-3",q:"Q5",pillar:"esg",title:"Coverage expansion at scale",
+ steps:["Expand scored coverage in batches toward multi-hundred company target","Automate onboarding of newly covered entities with zero analyst-touch where possible","Publish coverage methodology transparently to subscribers","Track cost-per-covered-company down each batch"],
+ deliv:"Coverage expansion report",kpi:"Coverage up with falling marginal cost",own:"ESG data pod"},
+{id:"q5-4",q:"Q5",pillar:"factory",title:"Credit + ESG portfolio analytics for banks/NBFCs",
+ steps:["Combine credit surveillance and ESG scores into portfolio views for lenders","Add concentration, early-warning and ESG-lens dashboards","Pilot with 2–3 lending institutions","Define pricing/packaging with business heads"],
+ deliv:"Portfolio analytics pilot with lenders",kpi:"Pilot lender NPS & usage",own:"Product lead"},
+/* ---- Q6 ---- */
+{id:"q6-1",q:"Q6",pillar:"esg",title:"Public API / feeds GA (credit + ESG scores)",
+ steps:["Take API feeds to general availability for mutual funds, banks and NBFCs","Publish API documentation, SDKs and usage tiers","Stand up metering, billing and support processes","Drive integration partnerships into client risk systems"],
+ deliv:"API/feeds GA with first paying integrations",kpi:"API-driven subscriber ARR live",own:"ESG product pod"},
+{id:"q6-2",q:"Q6",pillar:"factory",title:"Fintech-grade SME onboarding",
+ steps:["Launch self-service digital onboarding with document upload and validation","Give SME borrowers real-time mandate milestone tracking","Automate renewal and surveillance billing for frictionless cycles","Measure onboarding cycle time and drop-off; iterate"],
+ deliv:"Self-service onboarding portal live",kpi:"Onboarding cycle time cut; drop-off down",own:"Product lead"},
+{id:"q6-3",q:"Q6",pillar:"econ",title:"18-month ROI realization review",
+ steps:["Compare realized gains vs the Day-60 ROI case (turnaround, productivity, ARR)","Report Run→Change reallocation achievement vs 15–20% target","Publish unit economics of data products (cost-per-company, cost-per-rating)","Lock the next 12 months' investment thesis"],
+ deliv:"18-month ROI realization report to Board",kpi:"ROI delivered vs business case",own:"HoT + Finance"},
+{id:"q6-4",q:"Q6",pillar:"reg",title:"Continuous compliance maturity (year-2 cycle)",
+ steps:["Automate evidence collection for the next CSCRF/VAPT cycle","Run AI-governance and DPDP compliance reviews of production AI","Refresh incident-response runbooks with lessons learned","Pre-audit all subscriber-pays access controls"],
+ deliv:"Audit-ready compliance automation",kpi:"Year-2 audits on automation, not firefighting",own:"CISO"},
+/* ---- Q7 ---- */
+{id:"q7-1",q:"Q7",pillar:"esg",title:"Sector scoring models & coverage depth",
+ steps:["Extend scoring engines with sector-specific models","Deepen controversy and value-chain (BRSR Core) analytics","License methodology upgrades to subscribers","Keep analyst review in the loop for methodology changes"],
+ deliv:"Sector scoring model suite",kpi:"Methodology differentiation visible in renewals",own:"ESG data pod"},
+{id:"q7-2",q:"Q7",pillar:"factory",title:"Copilot v2: committee-grade analytics",
+ steps:["Extend copilot to surveillance notes and committee Q&A prep","Add sector prompt packs tuned by rating committees","Improve citation density and explainability scoring","Measure committee-cycle time savings"],
+ deliv:"Copilot v2 release",kpi:"Committee prep time down measurably",own:"Data eng lead"},
+{id:"q7-3",q:"Q7",pillar:"econ",title:"Data product P&L & talent growth",
+ steps:["Stand up P&L reporting per data product (ESG 360°, APIs, analytics)","Reinvest profits into prioritized roadmap items","Grow the product/data team selectively, keeping leverage high","Refresh vendor mix vs in-house balance"],
+ deliv:"Data product P&L review",kpi:"Product gross margin trending up",own:"HoT + Finance"},
+/* ---- Q8 ---- */
+{id:"q8-1",q:"Q8",pillar:"econ",title:"24-month strategic review & next-horizon roadmap",
+ steps:["Scorecard the full 24 months against targets (audit, productivity, ARR, reallocation)","Present strategic options for the next horizon (adjacent data products, regional expansion, platform partnerships)","Secure Board alignment on the next 18–24 months","Lock funding envelope and governance model"],
+ deliv:"24-month strategic review & next-horizon roadmap",kpi:"Board-approved next-horizon plan",own:"HoT"},
+{id:"q8-2",q:"Q8",pillar:"esg",title:"Adjacent data products exploration",
+ steps:["Evaluate demand for ESG-adjacent products (supply-chain ESG, climate risk, CP data)","Run discovery interviews with subscriber base","Prototype the highest-signal concept","Kill or scale based on evidence"],
+ deliv:"Adjacent product decision memo(s)",kpi:"Evidence-backed go/no-go per concept",own:"ESG product pod"},
+{id:"q8-3",q:"Q8",pillar:"factory",title:"Technology center-of-excellence institutionalization",
+ steps:["Codify playbooks: ingestion, validation, AI governance, incident response","Certify internal trainers per playbook","Run cross-entity architecture council (Acuité/SMERA/ESGRisk.ai)","Publish an annual technology state-of-the-group report"],
+ deliv:"CoE playbook library & architecture council",kpi:"Repeatable delivery capability, less key-person risk",own:"HoT"}
+];
+const KPIS=[
+ {id:"k1",pillar:"reg",d90:"100% visibility on SEBI CSCRF gaps; critical VAPT items closed; RBAC firewall audit complete",y1:"Zero adverse SEBI/RBI IT audit observations; automated statutory reporting pipelines live"},
+ {id:"k2",pillar:"factory",d90:"Live financial-spreading / GenAI copilot pilot running with analyst cohort",y1:"20–30% reduction in manual prep time per mandate; faster SME/mid-market turnaround"},
+ {id:"k3",pillar:"esg",d90:"Automated BRSR ingestion pipeline in build; subscriber API roadmap validated with AMCs",y1:"Scalable multi-hundred-company ESG coverage; API/SaaS tier live for institutional subscribers"},
+ {id:"k4",pillar:"econ",d90:"Run vs. Change budget baselined; vendor SLAs restructured",y1:"15–20% of Run spend reallocated into Change/product initiatives; 99.9%+ portal uptime"}
+];
+
+/* ================= STATE ================= */
+const LSKEY="acuite_hot_plan_v1";
+let state=loadState();
+function loadState(){
+  let s={tasks:{},kpis:{},ts:null};
+  try{const raw=localStorage.getItem(LSKEY);if(raw){const p=JSON.parse(raw);if(p&&p.tasks)s=Object.assign(s,p);}}catch(e){}
+  return s;
+}
+function save(){state.ts=Date.now();try{localStorage.setItem(LSKEY,JSON.stringify(state));}catch(e){}
+  const el=document.getElementById("lastMod");if(el&&state.ts)el.textContent=new Date(state.ts).toLocaleString();}
+function tstate(id){return state.tasks[id]||(state.tasks[id]={s:"ns",o:"",n:""});}
+
+/* ================= HELPERS ================= */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function byId(a,id){return a.find(x=>x.id===id);}
+function tasksIn(scope){ // scope: 'all' | window id | quarter id
+  return TASKS.filter(t=>scope==="all"||t.win===scope||t.q===scope||(scope==="q1"&&t.q==="Q1"));
+}
+function stats(scope){
+  const ts=tasksIn(scope);
+  const r={total:ts.length,ns:0,ip:0,bl:0,dn:0,done:[],inprog:[],blocked:[]};
+  ts.forEach(t=>{const s=tstate(t.id).s||"ns";
+    if(s==="dn"){r.dn++;r.done.push(t);}else if(s==="ip"){r.ip++;r.inprog.push(t);}else if(s==="bl"){r.bl++;r.blocked.push(t);}else r.ns++;});
+  r.pct=r.total?Math.round(((r.dn+r.ip*0.5)/r.total)*100):0;
+  return r;
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+function dl(name,content,mime){const b=new Blob([content],{type:mime||"text/plain;charset=utf-8"});const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);}
+
+/* ================= RENDER ================= */
+function taskCard(t){
+  const st=tstate(t.id),p=PILLARS[t.pillar];
+  return '<article class="task" data-st="'+(st.s||"ns")+'">'
+   +'<div class="trow"><span class="tno">'+esc(t.id.toUpperCase())+'</span><span class="chip '+p.cls+'">'+esc(p.name)+'</span></div>'
+   +'<h4>'+esc(t.title)+'</h4>'
+   +'<ol>'+t.steps.map(s=>"<li>"+esc(s)+"</li>").join("")+'</ol>'
+   +'<div class="kv"><span class="k">Deliverable</span>'+esc(t.deliv)+'</div>'
+   +'<div class="kv"><span class="k">Success signal</span>'+esc(t.kpi)+'</div>'
+   +'<div class="controls">'
+   +'<select class="status" data-id="'+t.id+'">'
+   +Object.keys(ST).map(k=>'<option value="'+k+'"'+((st.s||"ns")===k?" selected":"")+'>'+ST[k]+'</option>').join("")
+   +'</select>'
+   +'<input class="owner" data-id="'+t.id+'" placeholder="Owner" value="'+esc(st.o||t.own)+'">'
+   +'</div>'
+   +'<input class="notes" data-id="'+t.id+'" placeholder="Notes / latest update (feeds comms &amp; reports)" value="'+esc(st.n||"")+'">'
+   +'</article>';
+}
+function renderWindows(){
+  $("#winRoot").innerHTML=WINDOWS.map(w=>{
+    const ts=TASKS.filter(t=>t.win===w.id),s=stats(w.id);
+    return '<div class="window"><div class="winhead"><div><div class="tag">'+esc(w.tag)+'</div><h3>'+esc(w.title)+'</h3></div>'
+     +'<div class="wprog"><div class="lbl"><span>Progress</span><span>'+s.pct+'%</span></div><div class="track"><div class="fill" data-bar="'+w.id+'" style="width:'+s.pct+'%"></div></div></div></div>'
+     +'<div class="card"><p style="font-size:.86rem;color:var(--muted);margin:0">'+esc(w.theme)+'</p>'
+     +'<div class="windeliver"><b>'+esc(w.deliver)+'</b></div>'
+     +'<div class="tasks">'+ts.map(taskCard).join("")+'</div></div></div>';
+  }).join("");
+}
+function renderQuarters(){
+  $("#qRoot").innerHTML=QUARTERS.map(q=>{
+    const ts=TASKS.filter(t=>t.q===q.id),s=stats(q.id);
+    return '<div class="window"><div class="qhead"><span class="qtag">'+esc(q.tag)+'</span><h3>'+esc(q.title)+'</h3>'
+     +'<span class="qtheme">'+esc(q.theme)+'</span>'
+     +'<div class="qbar"><div class="lbl"><span>Progress</span><span>'+s.pct+'%</span></div><div class="track"><div class="fill" data-bar="'+q.id+'" style="width:'+s.pct+'%"></div></div></div></div>'
+     +'<div class="qbody"><div class="qdel"><b>Quarter deliverables:</b> '+esc(q.deliv)+'</div>'
+     +(q.id==="Q1"?'<p style="font-size:.8rem;color:var(--muted);margin:0 0 .6rem">Q1 is the 30-60-90 entry plan — tracked in detail in the section above; its progress rolls up here.</p>':"")
+     +'<div class="tasks">'+ts.map(taskCard).join("")+'</div></div></div>';
+  }).join("");
+}
+function renderKpis(){
+  $("#kpiBody").innerHTML=KPIS.map(k=>{
+    const p=PILLARS[k.pillar],cur=state.kpis[k.id]||"";
+    return '<tr><td><span class="chip '+p.cls+'">'+esc(p.name)+'</span></td><td>'+esc(k.d90)+'</td><td>'+esc(k.y1)+'</td>'
+     +'<td><input class="kpi-in" data-kpi="'+k.id+'" value="'+esc(cur)+'" placeholder="Enter current value"></td></tr>';
+  }).join("");
+}
+function updateDashboard(){
+  const all=stats("all");
+  $("#hdrPct").textContent=all.pct+"%";$("#hdrFill").style.width=all.pct+"%";
+  $("#hdrDone").textContent=all.dn;$("#hdrIP").textContent=all.ip;$("#hdrBlk").textContent=all.bl;$("#hdrTot").textContent=all.total;
+  $("#dashPct").textContent=all.pct+"%";
+  $("#dashPillars").innerHTML=Object.keys(PILLARS).map(pid=>{
+    const ts=TASKS.filter(t=>t.pillar===pid),sc=ts.filter(t=>(tstate(t.id).s||"ns")==="dn").length,
+      si=ts.filter(t=>(tstate(t.id).s||"ns")==="ip").length,pct=ts.length?Math.round(((sc+si*0.5)/ts.length)*100):0;
+    return '<div class="drow"><div class="dlbl"><span class="dname">'+esc(PILLARS[pid].name)+'</span><span class="dval">'+sc+' of '+ts.length+' done · '+pct+'%</span></div>'
+     +'<div class="track"><div class="fill" style="width:'+pct+'%;background:var(--'+PILLARS[pid].cls+')"></div></div></div>';
+  }).join("");
+  $("#dashCounts").innerHTML=[["dn",all.dn,"Done","--ok"],["ip",all.ip,"In progress","--prog"],["bl",all.bl,"Blocked / at risk","--risk"],["ns",all.ns,"Not started","--faint"]]
+   .map(x=>'<div class="countc" style="border-top:4px solid var('+x[3]+')"><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join("");
+  // window & quarter bars
+  WINDOWS.concat(QUARTERS).forEach(w=>{const el=document.querySelector('[data-bar="'+w.id+'"]');if(el)el.style.width=stats(w.id).pct+"%";});
+  // task card visuals (Q1 cards mirror the 30-60-90 section — update every instance)
+  TASKS.forEach(t=>{
+    const st=tstate(t.id).s||"ns";
+    $$('.task[data-id="'+t.id+'"]').forEach(el=>el.setAttribute("data-st",st));
+    $$('select.status[data-id="'+t.id+'"]').forEach(el=>el.className="status "+({ns:"ns",ip:"ip",bl:"bl",dn:"dn"}[st]));
+  });
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener("change",e=>{
+  if(e.target.classList.contains("status")){const id=e.target.dataset.id;tstate(id).s=e.target.value;save();updateDashboard();}
+  if(e.target.classList.contains("kpi-in")){state.kpis[e.target.dataset.kpi]=e.target.value;save();}
+});
+document.addEventListener("input",e=>{
+  if(e.target.classList.contains("owner")){tstate(e.target.dataset.id).o=e.target.value;save();}
+  if(e.target.classList.contains("notes")){tstate(e.target.dataset.id).n=e.target.value;save();}
+  if(e.target.classList.contains("kpi-in")){state.kpis[e.target.dataset.kpi]=e.target.value;save();}
+});
+// nav active highlight
+window.addEventListener("scroll",()=>{
+  const secs=$$("section"),y=window.scrollY+90;let cur=secs[0];
+  secs.forEach(s=>{if(s.offsetTop<=y)cur=s;});
+  $$("nav.toc a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur.id));
+},{passive:true});
+/* ================= COMMUNICATIONS ================= */
+function periodLabel(id){
+  if(id==="all")return "Overall plan (30-60-90 + Q1–Q8)";
+  const w=byId(WINDOWS,id);if(w)return w.tag+" — "+w.title;
+  const q=byId(QUARTERS,id);if(q)return q.tag+" · "+q.title;
+  return id;
+}
+function sline(s){return s.pct+"% complete ("+s.dn+" done, "+s.ip+" in progress, "+s.bl+" blocked, "+s.ns+" not started — of "+s.total+" workstreams)";}
+function lst(items,withNotes){
+  if(!items.length)return null;
+  return items.map(t=>{const st=tstate(t.id);const note=(withNotes&&st.n)?" — "+st.n:"";
+    return "  • "+t.title+"  ["+PILLARS[t.pillar].name+"]"+note;}).join("\n");
+}
+function pillarLines(){
+  return Object.keys(PILLARS).map(pid=>{
+    const ts=TASKS.filter(t=>t.pillar===pid),sc=ts.filter(t=>(tstate(t.id).s||"ns")==="dn").length,
+      si=ts.filter(t=>(tstate(t.id).s||"ns")==="ip").length,pct=ts.length?Math.round(((sc+si*0.5)/ts.length)*100):0;
+    return "  • "+PILLARS[pid].name+": "+pct+"% ("+sc+" of "+ts.length+" workstreams done)";}).join("\n");
+}
+function kpiCur(){return KPIS.map(k=>"  • "+PILLARS[k.pillar].name+": "+(state.kpis[k.id]||"[enter current value in the Scorecard section]")+"  (target: "+k.y1+")").join("\n");}
+function today(){return new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});}
+function nextQuarterDeliv(qid){
+  const q=byId(QUARTERS,qid);return q?q.deliv:"[next quarter deliverables]";
+}
+function commDraft(type,period,from,focus){
+  const s=stats(period),all=stats("all"),pl=periodLabel(period),d=today();
+  const done=lst(s.done,false)||"  [no workstreams marked done in this window yet]",
+   inflight=lst(s.inprog,true)||"  [no workstreams currently in progress]",
+   risks=lst(s.blocked,true)||"  None — no blocked workstreams in this window.",
+   foc=focus||"[Add 2–3 decisions needed / focus items for next period]";
+  if(type==="ceo")return "MEMORANDUM\n\nTO:      Pankaj Bansal, MD & CEO — Acuité Ratings & Research; Chairman, SMERA Ratings & ESGRisk.ai\nFROM:    "+from+"\nDATE:    "+d+"\nRE:      Monthly Technology & Delivery Review — "+pl+"\n\n1. HEADLINE\n  "+pl+": "+sline(s)+". Group-wide plan progress: "+all.pct+"% ("+all.dn+" of "+all.total+" workstreams complete).\n\n2. COMPLETED THIS PERIOD\n"+done+"\n\n3. IN FLIGHT\n"+inflight+"\n\n4. RISK REGISTER (BLOCKED / WATCH)\n"+risks+"\n\n5. PILLAR STATUS\n"+pillarLines()+"\n\n6. FOCUS & DECISIONS NEEDED (NEXT PERIOD)\n  "+foc+"\n\n—\nGenerated from the live Technology Execution Cockpit. Workstream detail, owners and notes available on request.\n";
+  if(type==="board")return "BOARD BRIEFING — CYBER RISK & DIGITAL PROGRESS\n\nTO:      The Board of Directors, Acuité Ratings & Research Limited (Chair: Santosh Kumar Mohanty)\nFROM:    "+from+"\nDATE:    "+d+"\nRE:      Quarterly Technology, Cyber Risk & Digital Progress Briefing — "+pl+"\n\n1. EXECUTIVE SUMMARY\n  "+pl+" stands at "+s.pct+"% completion; group-wide plan progress is "+all.pct+"% with "+all.dn+" of "+all.total+" workstreams complete and "+all.bl+" currently blocked. The three-pillar strategy — zero-observation regulatory resilience, AI-assisted rating productivity, and ESG/data monetization — remains on track [adjust if not].\n\n2. PILLAR PROGRESS\n"+pillarLines()+"\n\n3. KPI SCORECARD — CURRENT POSITION\n"+kpiCur()+"\n\n4. CYBER & REGULATORY POSTURE (PILLAR 1)\n  • SEBI CSCRF: [status — e.g. self-certification evidence pack complete; zero critical VAPT observations open]\n  • Technical Chinese walls (BD↔Analysts; Acuité↔ESGRisk.ai): [status — e.g. ABAC enforcement live; SIEM-integrated audit trails]\n  • Statutory filing SLAs (2-working-day): [status — e.g. automated pipelines at 100% on-time]\n  • AI governance: [status — e.g. UPSI policy in force; copilot WORM audit trail and kill switch tested]\n\n5. RISK REGISTER\n"+risks+"\n  Mitigations and owners: [attach one line per blocked item]\n\n6. ASKS OF THE BOARD\n  "+foc+"\n\n7. COMMITMENTS — NEXT QUARTER\n  "+nextQuarterDeliv("Q2").replace(/^.*?: /,"")+" [adjust quarter as applicable]\n\n—\nPrepared from the live Technology Execution Cockpit. Full workstream register and evidence packs available to the Board on request.\n";
+  if(type==="d90")return "MEMORANDUM — 90-DAY TECHNOLOGY OUTCOMES REPORT\n\nTO:      Pankaj Bansal, MD & CEO; cc: Board of Directors, Acuité Ratings & Research\nFROM:    "+from+"\nDATE:    "+d+"\nRE:      First 90 Days — Outcomes, Scorecard & Year-1 Runway\n\n1. SUMMARY OF THE ENTRY PLAN\n  Days 1–30 (Listen, Audit & Stabilize): "+stats("d30").pct+"% — State of Technology & Cyber Risk Diagnostic delivered, risks categorized into immediate / structural / strategic.\n  Days 31–60 (Align, Architect & Win Trust): "+stats("d60").pct+"% — 18-month Digital Strategy, Target Operating Model and ROI Business Case presented to the Board; AI/UPSI governance policy in force; 2–3 quick wins live.\n  Days 61–90 (Execute, Scale & Institutionalize): "+stats("d90").pct+"% — Rating Factory pilot live with analyst cohort; ESGRisk.ai BRSR pipeline engineering started; EWS architecture locked; monthly CEO review and quarterly Board briefing operating.\n\n2. GROUP-WIDE STATUS\n  "+sline(all)+"\n\n3. WHAT SHIPPED\n"+done+"\n\n4. RISK REGISTER & MITIGATIONS\n"+risks+"\n\n5. SCORECARD — 90-DAY MILESTONES\n"+kpiCur()+"\n\n6. YEAR-1 RUNWAY & ASKS\n  "+foc+"\n\n—\nGenerated from the live Technology Execution Cockpit.\n";
+  if(type==="risk")return "RISK ESCALATION MEMO — DECISION NEEDED\n\nTO:      Pankaj Bansal, MD & CEO\nFROM:    "+from+"\nDATE:    "+d+"\nRE:      Escalation — blocked workstreams in "+pl+"\n\n1. ISSUE\n  The following workstreams are blocked as of today:\n"+risks+"\n\n2. IMPACT\n  [One or two sentences: e.g. delay to the X milestone pushes the Y quarter deliverable by N weeks / exposes us to audit observation in the upcoming SEBI cycle.]\n\n3. OPTIONS\n  a) [Option A — cost, time, risk]\n  b) [Option B — cost, time, risk]\n  c) [Do nothing — consequence]\n\n4. RECOMMENDATION\n  [Recommended option with one-line rationale.]\n\n5. DECISION NEEDED\n  By: [date] — [what exactly must be approved/unblocked (budget, vendor, headcount, policy exception)].\n\n—\nTracker snapshot: "+pl+" at "+s.pct+"% ("+s.dn+" done / "+s.bl+" blocked). Generated from the live Technology Execution Cockpit.\n";
+  /* budget */
+  return "INVESTMENT & BUDGET REQUEST — TECHNOLOGY\n\nTO:      Pankaj Bansal, MD & CEO; The Board of Directors, Acuité Ratings & Research\nFROM:    "+from+"\nDATE:    "+d+"\nRE:      Technology investment ask — "+pl+"\n\n1. WHY NOW\n  Technology plan stands at "+all.pct+"% group-wide ("+all.dn+" of "+all.total+" workstreams complete; "+all.bl+" blocked). The next tranche of value — analyst productivity, ESG subscriber revenue, and sustained zero-observation compliance — requires a committed investment envelope.\n\n2. WHAT THE MONEY BUYS (THREE OUTCOMES)\n  a) Zero regulatory friction — CSCRF closure, technical Chinese walls, automated statutory filings. [₹ amount]\n  b) Faster analyst turnaround — automated spreading, governed GenAI copilot, early warning signals; target 20–30% manual prep-time reduction. [₹ amount]\n  c) Recurring data revenue — ESGRisk.ai SaaS/API productization under the subscriber-pays model. [₹ amount]\n\n3. ECONOMICS\n  • Current Run-vs-Change split: [x% : y%]; target 15–20% of Run spend reallocated into Change by Month 12.\n  • Short-term EBITDA impact: [dip of ₹ x for n quarters], recovered via [turnaround gains + subscription ARR of ₹ x by month y].\n  • Build-vs-buy discipline: proprietary IP in-house (scoring engines, data pipelines, ESG analytics); commodity workflows on cloud SaaS.\n\n4. STATUS & RISKS\n  Pillar status:\n"+pillarLines()+"\n  Blocked items (need resolution or funding):\n"+risks+"\n\n5. THE ASK\n  Approve ₹ [total] over [n] quarters with quarterly release gates tied to the scorecard, reviewed at the monthly Technology & Delivery Review.\n\n—\nGenerated from the live Technology Execution Cockpit.\n";
+}
+
+/* ================= REPORT ================= */
+function reportHTML(){
+  const all=stats("all"),d=today();
+  const rows=WINDOWS.map(w=>{const s=stats(w.id);return {n:w.tag+" — "+w.title,p:s};}).concat(QUARTERS.map(q=>{const s=stats(q.id);return {n:q.tag+" · "+q.title,p:s};}));
+  const blocked=TASKS.filter(t=>(tstate(t.id).s||"ns")==="bl");
+  const reg=QUARTERS.map(q=>{
+    const ts=TASKS.filter(t=>t.q===q.id);
+    return '<h3>'+esc(q.tag)+" — "+esc(q.title)+'</h3><div class="tblwrap"><table><thead><tr><th>Workstream</th><th>Pillar</th><th>Owner</th><th>Status</th><th>Notes</th></tr></thead><tbody>'
+     +ts.map(t=>{const st=tstate(t.id);return '<tr><td><b>'+esc(t.title)+'</b><br><span style="font-size:.72rem;color:var(--faint)">'+esc(t.deliv)+'</span></td><td>'+esc(PILLARS[t.pillar].name)+'</td><td>'+esc(st.o||t.own)+'</td><td>'+esc(ST[st.s||"ns"])+'</td><td>'+esc(st.n||"—")+'</td></tr>';}).join("")
+     +'</tbody></table></div>';}).join("");
+  return '<div class="rmeta">Acuité Group · Head of Technology · generated '+esc(d)+' from live tracker state</div>'
+   +'<h1>Technology Progress Report — Acuité Group</h1><div class="rmeta">Entities: Acuité Ratings &amp; Research · SMERA Ratings · ESGRisk.ai &nbsp;|&nbsp; Horizon: 30-60-90 + Q1–Q8 (24 months)</div>'
+   +'<h2>1. Executive Summary</h2><div class="rsum">Group-wide plan completion stands at <b>'+all.pct+'%</b> ('+all.dn+' done, '+all.ip+' in progress, '+all.bl+' blocked, '+all.ns+' not started — of '+all.total+' workstreams; in-progress counts half). '
+   +'Pillar progress: '+Object.keys(PILLARS).map(pid=>{const ts=TASKS.filter(t=>t.pillar===pid),sc=ts.filter(t=>(tstate(t.id).s||"ns")==="dn").length,si=ts.filter(t=>(tstate(t.id).s||"ns")==="ip").length;return esc(PILLARS[pid].name)+" "+(ts.length?Math.round(((sc+si*0.5)/ts.length)*100):0)+"%";}).join(" · ")
+   +'. '+(blocked.length?('<b style="color:var(--risk)">'+blocked.length+' workstream(s) are blocked and require management attention (see risk register).</b>'):'No workstreams are currently blocked.')+'</div>'
+   +'<h2>2. Progress by Phase</h2><div class="tblwrap"><table><thead><tr><th>Phase / Quarter</th><th>Progress</th><th>Done</th><th>In Progress</th><th>Blocked</th><th>Not Started</th></tr></thead><tbody>'
+   +rows.map(r=>'<tr><td><b>'+esc(r.n)+'</b></td><td><b>'+r.p.pct+'%</b></td><td>'+r.p.dn+'</td><td>'+r.p.ip+'</td><td>'+(r.p.bl?'<b style="color:var(--risk)">'+r.p.bl+'</b>':0)+'</td><td>'+r.p.ns+'</td></tr>').join("")
+   +'</tbody></table></div>'
+   +'<h2>3. KPI Scorecard (90-Day vs 12-Month Targets)</h2><div class="tblwrap"><table><thead><tr><th>Pillar</th><th>90-Day Milestone</th><th>12-Month Target</th><th>Current</th></tr></thead><tbody>'
+   +KPIS.map(k=>'<tr><td>'+esc(PILLARS[k.pillar].name)+'</td><td>'+esc(k.d90)+'</td><td>'+esc(k.y1)+'</td><td><b>'+esc(state.kpis[k.id]||"—")+'</b></td></tr>').join("")
+   +'</tbody></table></div>'
+   +'<h2>4. Workstream Register</h2>'+reg
+   +'<h2>5. Risk Register (Blocked Workstreams)</h2>'
+   +(blocked.length?'<div class="tblwrap"><table><thead><tr><th>Workstream</th><th>Pillar</th><th>Owner</th><th>Notes / Mitigation</th></tr></thead><tbody>'
+     +blocked.map(t=>{const st=tstate(t.id);return '<tr><td><b>'+esc(t.title)+'</b> ('+esc(t.id.toUpperCase())+', '+esc(t.q)+'</td><td>'+esc(PILLARS[t.pillar].name)+'</td><td>'+esc(st.o||t.own)+'</td><td>'+esc(st.n||"[add mitigation]")+'</td></tr>';}).join("")
+     +'</tbody></table></div>':'<p>No blocked workstreams at time of generation.</p>')
+   +'<h2>6. Deliverables Checklist</h2><ul>'
+   +WINDOWS.map(w=>{const s=stats(w.id);return '<li>'+esc(w.tag)+' — <b>'+esc(w.title)+'</b>: '+esc(w.deliver)+' <b>['+s.pct+'% of window complete]</b></li>';}).join("")
+   +QUARTERS.map(q=>{const s=stats(q.id);return '<li>'+esc(q.tag)+' — <b>'+esc(q.title)+'</b>: '+esc(q.deliv)+' <b>['+s.pct+'% of quarter complete]</b></li>';}).join("")
+   +'</ul><div class="rfoot">Source: Acuité Group Head of Technology plan, derived from the Acuité proposal (business context, regulatory framework, phased roadmap, executive scorecard). Tracker data: browser-local.</div>';
+}
+function reportMD(){
+  const all=stats("all"),d=today();
+  const block=TASKS.filter(t=>(tstate(t.id).s||"ns")==="bl");
+  const qs=QUARTERS.map(q=>"### "+q.tag+" — "+q.title+" ("+stats(q.id).pct+"%)\n"
+    +TASKS.filter(t=>t.q===q.id).map(t=>{const st=tstate(t.id);return "- ["+({dn:"x",ip:"~",bl:"!",ns:" "}[st.s||"ns"])+"] "+t.title+" — "+ST[st.s||"ns"]+" — owner: "+(st.o||t.own)+(st.n?" — "+st.n:"");}).join("\n")).join("\n\n");
+  return "# Technology Progress Report — Acuité Group\n\n*Generated "+d+" · Head of Technology tracker · Entities: Acuité Ratings & Research, SMERA Ratings, ESGRisk.ai*\n\n"
+   +"## Executive Summary\n- Group-wide completion: **"+all.pct+"%** ("+all.dn+" done / "+all.ip+" in progress / "+all.bl+" blocked / "+all.ns+" not started of "+all.total+")\n"
+   +Object.keys(PILLARS).map(pid=>{const ts=TASKS.filter(t=>t.pillar===pid),sc=ts.filter(t=>(tstate(t.id).s||"ns")==="dn").length,si=ts.filter(t=>(tstate(t.id).s||"ns")==="ip").length;return "- "+PILLARS[pid].name+": "+(ts.length?Math.round(((sc+si*0.5)/ts.length)*100):0)+"%";}).join("\n")
+   +"\n\n## KPI Scorecard\n"+KPIS.map(k=>"- **"+PILLARS[k.pillar].name+"** — 90d: "+k.d90+" | 12m: "+k.y1+" | current: "+(state.kpis[k.id]||"—")).join("\n")
+   +"\n\n## Workstream Register\n[ ] not started · [~] in progress · [!] blocked · [x] done\n\n"+qs
+   +"\n\n## Risk Register\n"+(block.length?block.map(t=>{const st=tstate(t.id);return "- **"+t.title+"** ("+t.q+") — owner: "+(st.o||t.own)+" — "+(st.n||"[add mitigation]");}).join("\n"):"- None.")
+   +"\n\n## Deliverables\n"+WINDOWS.map(w=>"- "+w.tag+" — "+w.title+": "+w.deliver+" ["+stats(w.id).pct+"%]").join("\n")
+   +"\n"+QUARTERS.map(q=>"- "+q.tag+" — "+q.title+": "+q.deliv+" ["+stats(q.id).pct+"%]").join("\n");
+}
+
+/* ================= BUTTON WIRING ================= */
+function genComm(){
+  const out=$("#commOut");
+  out.value=commDraft($("#commType").value,$("#commPeriod").value,$("#commFrom").value.trim()||"Head of Technology",$("#commFocus").value.trim());
+  toast("Draft generated from live tracker data — edit freely below.");
+}
+function copyComm(){
+  const t=$("#commOut");if(!t.value){toast("Generate a draft first.");return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast("Copied to clipboard."),()=>fallbackCopy(t));}
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){t.select();try{document.execCommand("copy");toast("Copied to clipboard.");}catch(e){toast("Select the text and copy manually.");}window.getSelection&&window.getSelection().removeAllRanges();}
+function genReport(){
+  $("#reportOut").innerHTML=reportHTML();
+  $("#reportWrap").style.display="block";
+  ["btnPrintReport","btnDlReportHtml","btnDlReportMd"].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false;});
+  $("#reportWrap").scrollIntoView({behavior:"smooth"});
+  toast("Report generated from live tracker state.");
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-report","print-comm"));
+function init(){
+  renderWindows();renderQuarters();renderKpis();
+  const opts=[["all","Overall plan (all 44 workstreams)"]]
+    .concat(WINDOWS.map(w=>[w.id,w.tag+" — "+w.title]),QUARTERS.map(q=>[q.id,q.tag+" · "+q.title]));
+  $("#commPeriod").innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join("");
+  $("#commPeriod").value="Q1";
+  if(state.ts)$("#lastMod").textContent=new Date(state.ts).toLocaleString();
+  updateDashboard();
+  $("#btnGenComm").addEventListener("click",genComm);
+  $("#btnCopyComm").addEventListener("click",copyComm);
+  $("#btnDlCommMd").addEventListener("click",()=>{if(!$("#commOut").value){toast("Generate a draft first.");return;}dl("Acuite_Tech_Communication.md",$("#commOut").value,"text/markdown");});
+  $("#btnDlCommHtml").addEventListener("click",()=>{if(!$("#commOut").value){toast("Generate a draft first.");return;}
+    dl("Acuite_Tech_Communication.html","<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Communication</title><style>body{font-family:Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;white-space:pre-wrap;line-height:1.6}</style></head><body>"+esc($("#commOut").value)+"</body></html>","text/html");});
+  $("#btnPrintComm").addEventListener("click",()=>{if(!$("#commOut").value){toast("Generate a draft first.");return;}
+    $("#printArea").textContent=$("#commOut").value;document.body.classList.add("print-comm");window.print();});
+  $("#btnGenReport").addEventListener("click",genReport);
+  $("#btnPrintReport").addEventListener("click",()=>{document.body.classList.add("print-report");window.print();});
+  $("#btnDlReportHtml").addEventListener("click",()=>dl("Acuite_Technology_Progress_Report.html","<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Acuité Technology Progress Report</title><style>body{font-family:Segoe UI,system-ui,sans-serif;margin:1.5rem;color:#1e293b;line-height:1.5}h1{color:#0f2a4a}h2{color:#0f2a4a;border-bottom:2px solid #0f2a4a;padding-bottom:.2rem}table{border-collapse:collapse;width:100%;font-size:.85rem;margin:.5rem 0}th{background:#0f2a4a;color:#fff;text-align:left;padding:.45rem .6rem}td{padding:.4rem .6rem;border-top:1px solid #dfe6ee;vertical-align:top}.tblwrap{overflow-x:auto}ul{font-size:.85rem}.rmeta{color:#5b6b7d;font-size:.8rem}.rsum{background:#f7fafc;border-left:5px solid #0f2a4a;padding:.7rem .9rem;border-radius:8px}.rfoot{margin-top:1.2rem;color:#8a97a8;font-size:.75rem;border-top:1px solid #dfe6ee;padding-top:.6rem}</style></head><body>"+$("#reportOut").innerHTML+"</body></html>","text/html"));
+  $("#btnDlReportMd").addEventListener("click",()=>dl("Acuite_Technology_Progress_Report.md",reportMD(),"text/markdown"));
+  $("#btnExport").addEventListener("click",()=>{save();dl("acuite_hot_tracker.json",JSON.stringify(state,null,2),"application/json");toast("Snapshot exported.");});
+  $("#btnImport").addEventListener("click",()=>$("#importFile").click());
+  $("#importFile").addEventListener("change",e=>{
+    const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.tasks)throw 0;state=Object.assign({tasks:{},kpis:{}},p);save();renderWindows();renderQuarters();renderKpis();updateDashboard();toast("Snapshot imported.");}catch(err){toast("Invalid snapshot file.");}};
+    r.readAsText(f);e.target.value="";});
+  $("#btnReset").addEventListener("click",()=>{
+    if(!confirm("Reset ALL tracked progress (statuses, owners, notes, KPI values)? This cannot be undone."))return;
+    localStorage.removeItem(LSKEY);state={tasks:{},kpis:{},ts:null};
+    renderWindows();renderQuarters();renderKpis();updateDashboard();$("#lastMod").textContent="—";toast("Tracker reset to baseline plan.");});
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
